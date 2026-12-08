@@ -1,0 +1,48 @@
+python scripts/train.py --n 32 --seed 0 --num_envs 2048 --total_steps 6e7 --log_every 5 --out runs/ppo/range_sum_n32_s0 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n32_s0.log 2>&1
+python scripts/train.py --n 32 --seed 1 --num_envs 2048 --total_steps 6e7 --log_every 5 --out runs/ppo/range_sum_n32_s1 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n32_s1.log 2>&1
+python scripts/train.py --n 32 --seed 2 --num_envs 2048 --total_steps 6e7 --log_every 5 --out runs/ppo/range_sum_n32_s2 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n32_s2.log 2>&1
+python scripts/baselines.py --n 32 --sa_steps 30000 --sa_temps 0.3:0.003,0.1:0.001 > logs/base_n32.log 2>&1
+AS_TEST_DEVICE=cuda python -m tests.test_env > logs/test_gpu.log 2>&1
+python scripts/baselines.py --n 4 --sa_steps 5000 > logs/base_n4.log 2>&1
+python scripts/baselines.py --n 5 --sa_steps 5000 > logs/base_n5.log 2>&1
+python scripts/train.py --n 32 --seed 0 --num_envs 2048 --total_steps 6e7 --log_every 5 --out runs/ppo_spec/range_sum_n32_s0 > logs/ppo_spec_range_sum_n32_s0.log 2>&1
+python scripts/train.py --n 16 --seed 0 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo/range_sum_n16_s0 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n16_s0.log 2>&1
+python scripts/train.py --n 16 --seed 0 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo_spec/range_sum_n16_s0  > logs/ppo_spec_range_sum_n16_s0.log 2>&1
+python scripts/train.py --n 8 --seed 0 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo/range_sum_n8_s0 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n8_s0.log 2>&1
+python scripts/train.py --n 8 --seed 0 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo_spec/range_sum_n8_s0  > logs/ppo_spec_range_sum_n8_s0.log 2>&1
+python scripts/train.py --n 5 --seed 0 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo/range_sum_n5_s0 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n5_s0.log 2>&1
+python scripts/train.py --n 5 --seed 0 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo_spec/range_sum_n5_s0  > logs/ppo_spec_range_sum_n5_s0.log 2>&1
+python scripts/train.py --n 4 --seed 0 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo/range_sum_n4_s0 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n4_s0.log 2>&1
+python scripts/train.py --n 4 --seed 0 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo_spec/range_sum_n4_s0  > logs/ppo_spec_range_sum_n4_s0.log 2>&1
+python scripts/train.py --n 16 --seed 1 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo/range_sum_n16_s1 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n16_s1.log 2>&1
+python scripts/train.py --n 16 --seed 1 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo_spec/range_sum_n16_s1  > logs/ppo_spec_range_sum_n16_s1.log 2>&1
+python scripts/train.py --n 8 --seed 1 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo/range_sum_n8_s1 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n8_s1.log 2>&1
+python scripts/train.py --n 8 --seed 1 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo_spec/range_sum_n8_s1  > logs/ppo_spec_range_sum_n8_s1.log 2>&1
+python scripts/train.py --n 5 --seed 1 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo/range_sum_n5_s1 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n5_s1.log 2>&1
+python scripts/train.py --n 5 --seed 1 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo_spec/range_sum_n5_s1  > logs/ppo_spec_range_sum_n5_s1.log 2>&1
+python scripts/train.py --n 4 --seed 1 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo/range_sum_n4_s1 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n4_s1.log 2>&1
+python scripts/train.py --n 4 --seed 1 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo_spec/range_sum_n4_s1  > logs/ppo_spec_range_sum_n4_s1.log 2>&1
+python scripts/train.py --n 16 --seed 2 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo/range_sum_n16_s2 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n16_s2.log 2>&1
+python scripts/train.py --n 16 --seed 2 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo_spec/range_sum_n16_s2  > logs/ppo_spec_range_sum_n16_s2.log 2>&1
+python scripts/train.py --n 8 --seed 2 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo/range_sum_n8_s2 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n8_s2.log 2>&1
+python scripts/train.py --n 8 --seed 2 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo_spec/range_sum_n8_s2  > logs/ppo_spec_range_sum_n8_s2.log 2>&1
+python scripts/train.py --n 5 --seed 2 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo/range_sum_n5_s2 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n5_s2.log 2>&1
+python scripts/train.py --n 5 --seed 2 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo_spec/range_sum_n5_s2  > logs/ppo_spec_range_sum_n5_s2.log 2>&1
+python scripts/train.py --n 4 --seed 2 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo/range_sum_n4_s2 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n4_s2.log 2>&1
+python scripts/train.py --n 4 --seed 2 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo_spec/range_sum_n4_s2  > logs/ppo_spec_range_sum_n4_s2.log 2>&1
+python scripts/train.py --n 16 --seed 3 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo/range_sum_n16_s3 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n16_s3.log 2>&1
+python scripts/train.py --n 16 --seed 3 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo_spec/range_sum_n16_s3  > logs/ppo_spec_range_sum_n16_s3.log 2>&1
+python scripts/train.py --n 8 --seed 3 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo/range_sum_n8_s3 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n8_s3.log 2>&1
+python scripts/train.py --n 8 --seed 3 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo_spec/range_sum_n8_s3  > logs/ppo_spec_range_sum_n8_s3.log 2>&1
+python scripts/train.py --n 5 --seed 3 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo/range_sum_n5_s3 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n5_s3.log 2>&1
+python scripts/train.py --n 5 --seed 3 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo_spec/range_sum_n5_s3  > logs/ppo_spec_range_sum_n5_s3.log 2>&1
+python scripts/train.py --n 4 --seed 3 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo/range_sum_n4_s3 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n4_s3.log 2>&1
+python scripts/train.py --n 4 --seed 3 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo_spec/range_sum_n4_s3  > logs/ppo_spec_range_sum_n4_s3.log 2>&1
+python scripts/train.py --n 16 --seed 4 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo/range_sum_n16_s4 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n16_s4.log 2>&1
+python scripts/train.py --n 16 --seed 4 --num_envs 2048 --total_steps 1e8 --log_every 50 --out runs/ppo_spec/range_sum_n16_s4  > logs/ppo_spec_range_sum_n16_s4.log 2>&1
+python scripts/train.py --n 8 --seed 4 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo/range_sum_n8_s4 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n8_s4.log 2>&1
+python scripts/train.py --n 8 --seed 4 --num_envs 2048 --total_steps 3e7 --log_every 50 --out runs/ppo_spec/range_sum_n8_s4  > logs/ppo_spec_range_sum_n8_s4.log 2>&1
+python scripts/train.py --n 5 --seed 4 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo/range_sum_n5_s4 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n5_s4.log 2>&1
+python scripts/train.py --n 5 --seed 4 --num_envs 1024 --total_steps 5e6 --log_every 50 --out runs/ppo_spec/range_sum_n5_s4  > logs/ppo_spec_range_sum_n5_s4.log 2>&1
+python scripts/train.py --n 4 --seed 4 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo/range_sum_n4_s4 --lookahead true --ent_coef 0.03 --ent_coef_final 0 > logs/ppo_range_sum_n4_s4.log 2>&1
+python scripts/train.py --n 4 --seed 4 --num_envs 1024 --total_steps 2e6 --log_every 50 --out runs/ppo_spec/range_sum_n4_s4  > logs/ppo_spec_range_sum_n4_s4.log 2>&1

@@ -1,0 +1,24 @@
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la  > logs/abl2_la.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_s1 --seed 1 > logs/abl2_la_s1.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_s2 --seed 2 > logs/abl2_la_s2.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_wide --hidden 512,512,512 > logs/abl2_la_wide.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_1024 --hidden 1024,1024 > logs/abl2_la_1024.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_ent_anneal --ent_coef 0.01 --ent_coef_final 0 > logs/abl2_la_ent_anneal.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_ent03_anneal --ent_coef 0.03 --ent_coef_final 0 > logs/abl2_la_ent03_anneal.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_ent003 --ent_coef 0.003 > logs/abl2_la_ent003.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_lr1e3 --lr 1e-3 > logs/abl2_la_lr1e3.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_ep2 --epochs 2 > logs/abl2_la_ep2.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_mb32 --minibatches 32 > logs/abl2_la_mb32.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_envs4096 --num_envs 4096 --minibatches 16 > logs/abl2_la_envs4096.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50  --out runs/abl2/la_200M --total_steps 2e8 > logs/abl2_la_200M.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50  --out runs/abl2/la_wide_ent_200M --hidden 512,512,512 --ent_coef 0.02 --ent_coef_final 0 --total_steps 2e8 > logs/abl2_la_wide_ent_200M.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_lam1 --gae_lambda 1.0 > logs/abl2_la_lam1.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_rscale --reward_scale 16 > logs/abl2_la_rscale.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_nostop --allow_stop false > logs/abl2_la_nostop.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_alpha03 --alphas 0.3 > logs/abl2_la_alpha03.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_alpha05 --alphas 0.5 > logs/abl2_la_alpha05.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_roll32 --rollout 32 > logs/abl2_la_roll32.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_clip01 --clip 0.1 > logs/abl2_la_clip01.log 2>&1
+python scripts/train.py --n 16 --lookahead true --log_every 50 --total_steps 5e7 --out runs/abl2/la_noanneal --anneal_lr false > logs/abl2_la_noanneal.log 2>&1
+python scripts/baselines.py --n 8 --sa_steps 50000 > logs/base_n8.log 2>&1
+python scripts/baselines.py --n 16 --sa_steps 50000 > logs/base_n16.log 2>&1

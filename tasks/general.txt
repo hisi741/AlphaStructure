@@ -1,0 +1,12 @@
+python scripts/baselines.py --problem prefix_sum --n 16 --sa_steps 20000 --sa_temps 0.3:0.003,0.1:0.001 > logs/base_prefix_sum_n16.log 2>&1
+python scripts/train.py --problem prefix_sum --n 16 --seed 0 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/prefix_sum_n16_s0 > logs/ppo_prefix_sum_n16_s0.log 2>&1
+python scripts/train.py --problem prefix_sum --n 16 --seed 1 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/prefix_sum_n16_s1 > logs/ppo_prefix_sum_n16_s1.log 2>&1
+python scripts/train.py --problem prefix_sum --n 16 --seed 2 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/prefix_sum_n16_s2 > logs/ppo_prefix_sum_n16_s2.log 2>&1
+python scripts/baselines.py --problem cyclic_range_sum --n 16 --sa_steps 20000 --sa_temps 0.3:0.003,0.1:0.001 > logs/base_cyclic_range_sum_n16.log 2>&1
+python scripts/train.py --problem cyclic_range_sum --n 16 --seed 0 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/cyclic_range_sum_n16_s0 > logs/ppo_cyclic_range_sum_n16_s0.log 2>&1
+python scripts/train.py --problem cyclic_range_sum --n 16 --seed 1 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/cyclic_range_sum_n16_s1 > logs/ppo_cyclic_range_sum_n16_s1.log 2>&1
+python scripts/train.py --problem cyclic_range_sum --n 16 --seed 2 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/cyclic_range_sum_n16_s2 > logs/ppo_cyclic_range_sum_n16_s2.log 2>&1
+python scripts/baselines.py --problem rect_sum_2d --n 16 --sa_steps 20000 --sa_temps 0.3:0.003,0.1:0.001 > logs/base_rect_sum_2d_n16.log 2>&1
+python scripts/train.py --problem rect_sum_2d --n 16 --seed 0 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/rect_sum_2d_n16_s0 > logs/ppo_rect_sum_2d_n16_s0.log 2>&1
+python scripts/train.py --problem rect_sum_2d --n 16 --seed 1 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/rect_sum_2d_n16_s1 > logs/ppo_rect_sum_2d_n16_s1.log 2>&1
+python scripts/train.py --problem rect_sum_2d --n 16 --seed 2 --total_steps 5e7 --log_every 50 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo/rect_sum_2d_n16_s2 > logs/ppo_rect_sum_2d_n16_s2.log 2>&1

@@ -1,0 +1,12 @@
+python scripts/train.py --n 16 --mem 32 --seed 0 --num_envs 1024 --total_steps 5e7 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n16_s0 > logs/ppo_mem2n_range_sum_n16_s0.log 2>&1
+python scripts/train.py --n 16 --mem 32 --seed 1 --num_envs 1024 --total_steps 5e7 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n16_s1 > logs/ppo_mem2n_range_sum_n16_s1.log 2>&1
+python scripts/train.py --n 16 --mem 32 --seed 2 --num_envs 1024 --total_steps 5e7 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n16_s2 > logs/ppo_mem2n_range_sum_n16_s2.log 2>&1
+python scripts/train.py --n 8 --mem 16 --seed 0 --num_envs 2048 --total_steps 2e7 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n8_s0 > logs/ppo_mem2n_range_sum_n8_s0.log 2>&1
+python scripts/train.py --n 8 --mem 16 --seed 1 --num_envs 2048 --total_steps 2e7 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n8_s1 > logs/ppo_mem2n_range_sum_n8_s1.log 2>&1
+python scripts/train.py --n 8 --mem 16 --seed 2 --num_envs 2048 --total_steps 2e7 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n8_s2 > logs/ppo_mem2n_range_sum_n8_s2.log 2>&1
+python scripts/train.py --n 4 --mem 8 --seed 0 --num_envs 1024 --total_steps 3e6 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n4_s0 > logs/ppo_mem2n_range_sum_n4_s0.log 2>&1
+python scripts/train.py --n 4 --mem 8 --seed 1 --num_envs 1024 --total_steps 3e6 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n4_s1 > logs/ppo_mem2n_range_sum_n4_s1.log 2>&1
+python scripts/train.py --n 4 --mem 8 --seed 2 --num_envs 1024 --total_steps 3e6 --log_every 20 --lookahead true --ent_coef 0.03 --ent_coef_final 0 --out runs/ppo_mem2n/range_sum_n4_s2 > logs/ppo_mem2n_range_sum_n4_s2.log 2>&1
+python scripts/baselines.py --n 16 --mem 32 --sa_steps 20000 --sa_temps 0.3:0.003,0.1:0.001 > logs/base_mem2n_n16.log 2>&1
+python scripts/baselines.py --n 8 --mem 16 --sa_steps 20000 --sa_temps 0.3:0.003,0.1:0.001 > logs/base_mem2n_n8.log 2>&1
+python scripts/baselines.py --n 4 --mem 8 --sa_steps 5000 --sa_temps 0.3:0.003,0.1:0.001 > logs/base_mem2n_n4.log 2>&1
